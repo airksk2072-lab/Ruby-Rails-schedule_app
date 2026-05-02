@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Schedule App 2" %></title>
+    <title><%= content_for(:title) || "Schedule App" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
@@ -15,9 +15,18 @@
     <link rel="apple-touch-icon" href="/icon.png">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    
   </head>
 
   <body>
+  <header>
+  <h1>スケジュール管理アプリ</h1>
+  <nav>
+    <%= link_to "スケジュール一覧", schedules_path %> |
+    <%= link_to "新規予定の登録", new_schedule_path %>
+  </nav>
+  </header>
+  <hr>
     <%= yield %>
   </body>
 </html>
